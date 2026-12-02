@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoPay Button — Demo</title>
+<link rel="stylesheet" href="cryptopay-button.css">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 24px 16px 64px; background: #f7f3e3; color: #1a1a1a; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { text-align: center; }
+  h1 span { color: #a67c00; }
+  .lede { text-align: center; max-width: 620px; margin: 0 auto 24px; line-height: 1.6; }
+  .toolbar { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .toolbar label { font-weight: 600; }
+  .toolbar select { padding: 8px 10px; font-size: 15px; border: 2px solid #d4af37; border-radius: 8px; background: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card-wrap h2 { text-align: center; font-size: 18px; }
+  .note { background: #fffdf5; border: 2px solid #d4af37; border-radius: 12px; padding: 16px; margin-top: 28px; line-height: 1.6; }
+  .note code { background: #f4ecd0; padding: 2px 6px; border-radius: 6px; }
+  pre { background: #1a1a1a; color: #f5d76e; padding: 14px; border-radius: 12px; overflow-x: auto; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>💰 CryptoPay <span>Button</span></h1>
+  <p class="lede">An open-source, Ethereum-only payment button. A visitor scans or clicks,
+    pays ETH, and receives the token directly — no middleman, no exchange, no account.
+    In 91 languages, like cryptobanking.pro.</p>
+
+  <div class="toolbar">
+    <label for="langSel">Language / Langue:</label>
+    <select id="langSel"></select>
+    <label for="tokenSel">Token:</label>
+    <select id="tokenSel">
+      <option value="canada">CANADA</option>
+      <option value="sm">Stable money (SM)</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="card-wrap">
+      <h2 id="demoTitle">Pay for CANADA</h2>
+      <div id="pay-canada"></div>
+    </div>
+    <div class="card-wrap">
+      <h2>How it works</h2>
+      <div class="note">
+        <p><strong>1.</strong> The visitor chooses how many tokens they want.</p>
+        <p><strong>2.</strong> The button shows the price in ETH and a QR code.</p>
+        <p><strong>3.</strong> The visitor scans with their wallet and pays ETH <em>directly</em>
+          to the seller's address — no exchange in the middle.</p>
+        <p><strong>4.</strong> The seller sends the tokens to the visitor's wallet.</p>
+        <p><strong>Ethereum only.</strong> The button refuses every other chain.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Add it to your site</h2>
+  <pre>&lt;link rel="stylesheet" href="cryptopay-button.css"&gt;
+&lt;div id="pay"&gt;&lt;/div&gt;
+&lt;script src="cryptopay-button.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  CryptoPayButton.mount('#pay', {
+    tokenAddress: '0x579fa40bef2afb93115f12c1deb5baf88cfddde0',
+    tokenSymbol: 'CANADA',
+    tokenName: 'CANADA',
+    recipientAddress: '0x264FA871D82443E92f7cc99E1759395441Be6E20',
+    ethPerToken: '0.001',   // your price: ETH for 1 token
+    defaultAmount: '10',
+    language: 'en'
+  });
+&lt;/script&gt;</pre>
+
+  <div class="note">
+    <p><strong>Example prices.</strong> The prices in this demo (0.001 ETH per CANADA,
+      0.00002 ETH per Stable money) are <em>examples only</em> — set your own price
+      with <code>ethPerToken</code>. Prices go up and down.</p>
+    <p><strong>Not financial advice.</strong> This button never promises profit.
+      Never pay money you cannot afford to lose.</p>
+    <p><strong>10 languages translated</strong> (English, French, Spanish, German,
+      Portuguese, Italian, Dutch, Arabic, Chinese, Hindi). The other 81 languages
+      fall back to English until translated — see <code>i18n/TODO.md</code>.</p>
+  </div>
+</main>
+
+<script src="cryptopay-button.js"></script>
+<script>
+  // Example tokens. The recipient address below is the Cryptobanking
+  // deployer address, used here only as the demo seller.
+  var TOKENS = {
+    canada: {
+      tokenAddress: '0x579fa40bef2afb93115f12c1deb5baf88cfddde0',
+      tokenSymbol: 'CANADA', tokenName: 'CANADA',
+      recipientAddress: '0x264FA871D82443E92f7cc99E1759395441Be6E20',
+      ethPerToken: '0.001', defaultAmount: '10'
+    },
+    sm: {
+      tokenAddress: '0x92d2cd89f35031d543fe4da931add4e9cb5309ef',
+      tokenSymbol: 'SM', tokenName: 'Stable money',
+      recipientAddress: '0x264FA871D82443E92f7cc99E1759395441Be6E20',
+      ethPerToken: '0.00002', defaultAmount: '1000'
+    }
+  };
+
+  var langSel = document.getElementById('langSel');
+  var tokenSel = document.getElementById('tokenSel');
+  var titleEl = document.getElementById('demoTitle');
+  var button = null;
+
+  // Fill the language switcher from the project's 91-language list.
+  CryptoPayButton.LANGUAGES.forEach(function (entry) {
+    var opt = document.createElement('option');
+    opt.value = entry[0];
+    opt.textContent = entry[1] + ' (' + entry[0] + ')';
+    langSel.appendChild(opt);
+  });
+
+  function mount() {
+    var cfg = TOKENS[tokenSel.value];
+    cfg.language = langSel.value;
+    titleEl.textContent = 'Pay for ' + cfg.tokenName;
+    document.getElementById('pay-canada').innerHTML = '';
+    button = CryptoPayButton.mount('#pay-canada', cfg);
+  }
+
+  langSel.addEventListener('change', mount);
+  tokenSel.addEventListener('change', mount);
+  mount();
+</script>
+</body>
+</html>
