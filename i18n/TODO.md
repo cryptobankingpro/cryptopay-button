@@ -1,6 +1,6 @@
 # Translations — TODO
 
-CryptoPay Button aims for 91 languages, the same list as cryptobanking.pro.
+CryptoPay Button aims for 200 languages planned (10 fully translated; current selector lists 91 codes), the same list as cryptobanking.pro.
 
 ## Done (10)
 
@@ -15,7 +15,7 @@ CryptoPay Button aims for 91 languages, the same list as cryptobanking.pro.
 - nl — Nederlands
 - hi — हिन्दी
 
-## Still to do (81)
+## Still to do (190 planned; 81 in current selector)
 
 Each language needs these strings translated (copy the `I18N.en` block in
 `cryptopay-button.js` and translate every value, keeping the keys the same):
