@@ -32,3 +32,7 @@ Thank you for helping. The rules are short and plain.
 3. Keep the code dependency-free: no new libraries.
 
 Thank you — Cryptobanking.
+
+## Tests
+
+Run `node test/cryptopay-button.test.js` before sending a change. Add a test for bug fixes where practical. Do not claim users, downloads, stars, audits or outside adoption unless a public source proves it.

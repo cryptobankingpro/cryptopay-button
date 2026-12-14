@@ -5,7 +5,8 @@ An open-source, **Ethereum-only** payment button any website can add.
 A visitor scans or clicks → pays ETH → receives the token directly.
 **No middleman. No exchange. No account. No server.**
 
-In 200 languages, like [cryptobanking.pro](https://cryptobanking.pro).
+In 200 languages planned, like [cryptobanking.pro](https://cryptobanking.pro):
+10 fully translated today, the other 190 fall back to English until translated.
 
 ## The rules
 
@@ -85,6 +86,50 @@ Dutch, Arabic, Chinese, Hindi.
 The other 190 languages from cryptobanking.pro fall back to English until
 translated. See [`i18n/TODO.md`](i18n/TODO.md) for the list and how to add
 one. Every new translation is welcome — one language, one small pull request.
+
+## Why not just an EIP-681 link or QR code?
+
+EIP-681 is the payment-request format. CryptoPay Button is the small,
+ready-to-embed experience around it for a non-technical visitor:
+
+| Plain EIP-681 link / QR | CryptoPay Button |
+|---|---|
+| Developer builds the amount form, price math, QR, copy/open-wallet actions and wording | One `mount()` call provides amount form, exact BigInt price math, in-browser QR, copy link and open-in-wallet |
+| Easy to accidentally encode another chain or a rounded floating-point amount | Ethereum Mainnet only in code; other `chainId` values are refused; money math uses BigInt wei |
+| Usually one language and developer wording | Plain words, 10 fully translated languages today, 200 planned with honest English fallback, RTL support |
+| May depend on a wallet library, hosted checkout, account or external QR service | Zero dependencies, no account, no server, no tracker, QR generated locally in the browser |
+| Visitor may not know what happens next | Scan → pay ETH directly to seller → seller sends tokens, with no-custody and not-financial-advice wording |
+
+It does not replace a wallet, watch the blockchain, custody funds, exchange
+assets, or deliver tokens automatically. That narrow scope is intentional:
+a free public-good embed for direct Ethereum payment requests.
+
+## Quality and tests
+
+Run the dependency-free Node test suite:
+
+```sh
+node test/cryptopay-button.test.js
+```
+
+Tests cover mainnet-only refusal in source, address validation, exact
+EIP-681 link and BigInt wei math, QR matrix generation and limits, honest
+language counts, no network calls in the library source, and no invented
+usage claims in this README.
+
+## Usage invitation — honest status
+
+No outside website or project is known to be using CryptoPay Button yet.
+That is stated plainly; no users, stars, downloads or adoption are claimed.
+
+If you add it to a real website or project, please open an issue or pull
+request with the public URL so usage can be listed truthfully. Translation,
+accessibility, documentation and bug-fix contributions are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+Suggested ethereum.org fit: a developer-tools/payment-tools listing, or a
+new payment-tools section if maintainers prefer, because no current
+developer page lists payment tools.
 
 ## Demo
 

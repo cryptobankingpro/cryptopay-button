@@ -27,7 +27,7 @@
   <h1>💰 CryptoPay <span>Button</span></h1>
   <p class="lede">An open-source, Ethereum-only payment button. A visitor scans or clicks,
     pays ETH, and receives the token directly — no middleman, no exchange, no account.
-    In 91 languages, like cryptobanking.pro.</p>
+    200 languages planned like cryptobanking.pro: 10 fully translated today, 190 English fallback.</p>
 
   <div class="toolbar">
     <label for="langSel">Language / Langue:</label>
@@ -80,8 +80,7 @@
     <p><strong>Not financial advice.</strong> This button never promises profit.
       Never pay money you cannot afford to lose.</p>
     <p><strong>10 languages translated</strong> (English, French, Spanish, German,
-      Portuguese, Italian, Dutch, Arabic, Chinese, Hindi). The other 81 languages
-      fall back to English until translated — see <code>i18n/TODO.md</code>.</p>
+      Portuguese, Italian, Dutch, Arabic, Chinese, Hindi). The other 190 planned languages fall back to English until translated; the selector currently lists 91 codes — see <code>i18n/TODO.md</code>.</p>
   </div>
 </main>
 
@@ -109,7 +108,7 @@
   var titleEl = document.getElementById('demoTitle');
   var button = null;
 
-  // Fill the language switcher from the project's 91-language list.
+  // Fill the language switcher from the project's current 91-code list; 200 languages are planned.
   CryptoPayButton.LANGUAGES.forEach(function (entry) {
     var opt = document.createElement('option');
     opt.value = entry[0];
