@@ -5,7 +5,7 @@ An open-source, **Ethereum-only** payment button any website can add.
 A visitor scans or clicks → pays ETH → receives the token directly.
 **No middleman. No exchange. No account. No server.**
 
-In 91 languages, like [cryptobanking.pro](https://cryptobanking.pro).
+In 200 languages, like [cryptobanking.pro](https://cryptobanking.pro).
 
 ## The rules
 
@@ -77,12 +77,12 @@ itself. If you need automatic on-chain confirmation, add it on your own server
 If `chainId` is given and it is not `1`, the button refuses to start and
 throws an error. Ethereum Mainnet only.
 
-## Languages — 91 planned, 10 done
+## Languages — 200 planned, 10 done
 
 Fully translated: English, French, Spanish, German, Portuguese, Italian,
 Dutch, Arabic, Chinese, Hindi.
 
-The other 81 languages from cryptobanking.pro fall back to English until
+The other 190 languages from cryptobanking.pro fall back to English until
 translated. See [`i18n/TODO.md`](i18n/TODO.md) for the list and how to add
 one. Every new translation is welcome — one language, one small pull request.
 
